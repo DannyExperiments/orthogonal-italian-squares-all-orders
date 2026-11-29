@@ -1,0 +1,1 @@
+The PDF and its source are in paper/. The full Markdown proof contains the letter tables for the six finite cases; object/ contains the separate signed-integer encoding. The repository also contains two Python replays, eight Lean statements, recorded outputs, a literature comparison and a worked three-dimensional guide. SHA256SUMS.txt lists each release file except itself.

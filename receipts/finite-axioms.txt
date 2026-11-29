@@ -1,0 +1,6 @@
+'ItalianFinite.certificate8' depends on axioms: [propext]
+'ItalianFinite.certificate9' depends on axioms: [propext]
+'ItalianFinite.certificate10' depends on axioms: [propext]
+'ItalianFinite.certificate12' depends on axioms: [propext]
+'ItalianFinite.certificate13' depends on axioms: [propext]
+'ItalianFinite.certificate14' depends on axioms: [propext]

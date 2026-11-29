@@ -1,0 +1,50 @@
+import Std
+
+namespace ItalianFinite
+
+/-- Row-major bit k=n*i+j marks board cell (i,j). Each pair lists the positive and
+    negative cells of one plane. A cube is a list of its planes in symbol order. -/
+abbrev Plane := Nat × Nat
+abbrev Cube := List Plane
+
+/-- Read a list of slices in their order, checking many lines simultaneously.
+    Every column of bits must alternate +,-,+ and finish at prefix level one. -/
+def alternatingSlices (finalBits : Nat) : Nat → List Plane → Bool
+  | on, [] => on == finalBits
+  | on, (plus,minus) :: rest =>
+      (plus &&& minus == 0) && (plus &&& on == 0) &&
+      (minus &&& on == minus) && alternatingSlices finalBits ((on ^^^ minus) ||| plus) rest
+
+def rows (n : Nat) (p : Plane) : List Plane :=
+  (List.range n).map fun i =>
+    let mask := 2^n-1
+    ((p.1 >>> (i*n)) &&& mask, (p.2 >>> (i*n)) &&& mask)
+
+def rowAlternates (n : Nat) (r : Plane) : Bool :=
+  alternatingSlices 1 0 ((List.range n).map fun j => ((r.1 >>> j) &&& 1, (r.2 >>> j) &&& 1))
+
+def legalPlane (n : Nat) (p : Plane) : Bool :=
+  p.1 < 2^(n*n) && p.2 < 2^(n*n) &&
+    (rows n p).all (rowAlternates n) && alternatingSlices (2^n-1) 0 (rows n p)
+
+def nonLatinItalian (n : Nat) (c : Cube) : Bool :=
+  c.length == n && c.any (fun p => p.2 != 0) && c.all (legalPlane n) &&
+    alternatingSlices (2^(n*n)-1) 0 c
+
+/-- Drop the lowest nonzero bit once per recursion. All inputs in the
+    certificate lie below 2^(n*n), so n*n steps suffice. -/
+def pop : Nat → Nat → Nat
+  | 0, _ => 0
+  | fuel+1, bits => if bits == 0 then 0 else 1 + pop fuel (bits &&& (bits-1))
+
+def signedProductOne (n : Nat) (p q : Plane) : Bool :=
+  let count := pop (n*n)
+  count (p.1 &&& q.1) + count (p.2 &&& q.2) ==
+    1 + count (p.1 &&& q.2) + count (p.2 &&& q.1)
+
+def validPair (n : Nat) (a b : Cube) : Bool :=
+  nonLatinItalian n a && nonLatinItalian n b &&
+    a.all (fun p => b.all (signedProductOne n p))
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 8000000

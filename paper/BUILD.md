@@ -1,0 +1,1 @@
+From the paper directory run `latexmk -pdf main.tex` or `tectonic main.tex` with AMS article and the amsplain bibliography style. The only inputs are main.tex and references.bib. The PDF has two pages of proof and references followed by one page of witness tables for each of the six finite orders.

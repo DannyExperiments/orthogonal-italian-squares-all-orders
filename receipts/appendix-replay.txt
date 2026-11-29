@@ -1,0 +1,57 @@
+[
+  {
+    "n": 8,
+    "negatives": [
+      4,
+      3
+    ],
+    "lines": 384,
+    "plane_products": 64
+  },
+  {
+    "n": 9,
+    "negatives": [
+      4,
+      4
+    ],
+    "lines": 486,
+    "plane_products": 81
+  },
+  {
+    "n": 10,
+    "negatives": [
+      5,
+      3
+    ],
+    "lines": 600,
+    "plane_products": 100
+  },
+  {
+    "n": 12,
+    "negatives": [
+      6,
+      4
+    ],
+    "lines": 864,
+    "plane_products": 144
+  },
+  {
+    "n": 13,
+    "negatives": [
+      6,
+      5
+    ],
+    "lines": 1014,
+    "plane_products": 169
+  },
+  {
+    "n": 14,
+    "negatives": [
+      5,
+      5
+    ],
+    "lines": 1176,
+    "plane_products": 196
+  }
+]
+Deliberately changed coefficient rejected.

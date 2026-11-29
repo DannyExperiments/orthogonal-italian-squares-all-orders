@@ -1,0 +1,1 @@
+Internally reviewed, not peer reviewed. The result resolves both variants of Problem 8.1 for all n≥5. Six concrete witnesses and two supporting gluing lemmas have scoped Lean checks. No earlier complete result was found in the bounded literature review. Historical priority is unestablished.

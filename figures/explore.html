@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Inside and outside the common hole</title><style>body{max-width:48rem;margin:2rem auto;padding:0 1rem;font:1.05rem/1.5 system-ui;background:#f8f6ed;color:#192f38}h1{line-height:1.15}label,output{display:block;margin:.65rem 0}select,input{font:inherit}canvas{max-width:100%;height:auto}</style>
+<h1>The common five-by-five hole</h1>
+<p>The board has 15 rows and 15 columns. For the selected pair of symbol planes, each stem marks the product of the two coefficients at that cell. Positive stems rise and negative stems descend.</p>
+<label>Plane pair <select id="pair"><option value="0">1 and 2 · both inside</option><option value="1">1 and 6 · one outside</option></select></label>
+<label>Rotation <input id="angle" type="range" min="-180" max="180" value="35"></label>
+<canvas width="710" height="400" aria-label="A 15 by 15 board with a marked five-by-five hole and positive and negative product stems"></canvas>
+<output id="readout"></output><p>Read the coordinates as (row, column), starting at one. The shaded region is the signed order-five filling. The surrounding ordinary Latin entries supply the other ordered symbol pairs.</p>
+<script>
+const scenes=[[[2,2,1],[3,3,-1],[5,4,1]],[[11,6,1]]];
+const pair=document.querySelector('#pair'),angle=document.querySelector('#angle'),ctx=document.querySelector('canvas').getContext('2d');
+function draw(){
+ const a=Number(angle.value)*Math.PI/180;
+ function pos(i,j,z=0){i-=8;j-=8;return [355+22*(i*Math.cos(a)-j*Math.sin(a)),205+12*(i*Math.sin(a)+j*Math.cos(a))-z]}
+ function line(pts,color,w){ctx.beginPath();pts.forEach(([x,y],k)=>k?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.lineWidth=w;ctx.strokeStyle=color;ctx.stroke()}
+ function board(n,color){let pts=[pos(.5,.5),pos(n+.5,.5),pos(n+.5,n+.5),pos(.5,n+.5)];ctx.beginPath();pts.forEach(([x,y],k)=>k?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.fillStyle=color;ctx.fill()}
+ ctx.clearRect(0,0,710,400);board(15,'#e1e6de');board(5,'#aacebe');
+ for(let k=.5;k<=15.5;k++) {line([pos(.5,k),pos(15.5,k)],'#a8b8aa',1);line([pos(k,.5),pos(k,15.5)],'#a8b8aa',1)}
+ const pts=scenes[Number(pair.value)];
+ for(const [i,j,v] of pts){const lo=pos(i,j),hi=pos(i,j,38*v),color=v>0?'#16695f':'#b74b37';
+ line([lo,hi],color,3);ctx.fillStyle=color;ctx.beginPath();ctx.arc(...hi,9,0,2*Math.PI);ctx.fill();ctx.fillStyle='white';ctx.textAlign='center';ctx.fillText(v>0?'+':'−',hi[0],hi[1]+3)}
+ document.querySelector('#readout').textContent=pts.map(([r,c,v])=>'('+r+', '+c+') gives '+(v>0?'+1':'−1')).join(' · ')+'. Total = 1.';
+}
+pair.oninput=angle.oninput=draw;draw()
+</script></html>

@@ -1,0 +1,9 @@
+n=8: negatives=(4, 3), line checks=384, products=64
+n=9: negatives=(4, 4), line checks=486, products=81
+n=10: negatives=(5, 3), line checks=600, products=100
+n=12: negatives=(6, 4), line checks=864, products=144
+n=13: negatives=(6, 5), line checks=1014, products=169
+n=14: negatives=(5, 5), line checks=1176, products=196
+constructed n=5: negatives=(2, 2), products=25
+constructed n=15: negatives=(2, 2), products=225
+8 negative controls rejected

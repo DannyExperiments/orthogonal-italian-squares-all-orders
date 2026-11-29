@@ -1,0 +1,6 @@
+name = "italianMates"
+version = "1.0.0"
+[[lean_lib]]
+name = "Finite"
+[[lean_lib]]
+name = "Hole"

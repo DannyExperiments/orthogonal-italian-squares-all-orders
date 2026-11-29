@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite this version of the research artifact."
+title: "Two orthogonal non-Latin Italian squares in every order from five onward"
+authors:
+  - name: "DannyExperiments"
+version: "1.0.0"
+date-released: 2026-11-29
+doi: "10.5281/zenodo.24640238"
+repository-code: "https://github.com/DannyExperiments/orthogonal-italian-squares-all-orders"
+type: article
